@@ -16,6 +16,10 @@
 - **Fase**: `collaudo` (gate 1 e gate 2 approvati il 2026-11-12; gate 3 approvato il 2026-11-25, rischi in F-04)
 - **Ticket**: 07 e 08 fatti (attendono l'ok). 09 e 10 superati: rischi accettati (F-02, F-03)
 - **Prossimo comando**: `/release` in corso (passo 3: backup e script SQL su `production`, ok a ogni passo)
+- **Produzione, 2026-12-18**: `/health` espone **0.4.1** (il codice di `develop` è su `main`). `ADMIN_SECRET_KEY` di
+  produzione **sostituita** dal founder (era dimenticata; la nuova sta nel suo password manager, cifrata `SECRET` su DO,
+  mai nel repo né nel `.env`, che resta su Neon `development`). Smoke test su `https://fidelitree.app` **tutto ok**
+  (crea e cancella un merchant di prova, nessun dato residuo). Manca il tag `v0.4.1` e la chiusura di `/release`.
 
 ## Dove siamo
 
