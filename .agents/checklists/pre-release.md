@@ -18,6 +18,7 @@
 - [x] `ENVIRONMENT=production` e `AUTH_PROVIDER=local` (con `dev` l'app rifiuta di partire, `supabase` è uno stub)
 - [x] `ADMIN_SECRET_KEY` lunga (≥ 20 caratteri): è anche la password di `/admin`, e l'header `X-Admin-Key` non ha freno
 - [x] `DEV_AUTH_PASSWORD` non impostata
+- [ ] `ADMIN_SECRET_KEY` di produzione **ritrovabile** nel password manager prima di cominciare (la console DO non la mostra più dopo il salvataggio: se manca si sostituisce dalla console del componente, e il salvataggio ridistribuisce l'app)
 - [x] `ENCRYPTION_KEY`, `IGSID_HMAC_KEY` e `CARD_LINK_KEY` generate da zero (tre valori diversi, nel password manager), diverse da quelle locali
 - [x] `PUBLIC_BASE_URL=https://fidelitree.app`
 - [x] `DATABASE_URL` sul branch Neon `production`, endpoint diretto; password diversa da quella di `development`

@@ -1,8 +1,8 @@
 # Carta via DM Instagram (trigger, card, follower, 24 h, quota, standby)
 
 > Regole vigenti dell'area, ricavate da AGENTS.md («Vincoli e trade-off accettati») e dal codice di
-> `instagram_service`. **Le parole chiave delle campagne in DM e i commenti con risposta privata sono da v0.4.1, non ancora
-> in produzione** (ticket 03 e 04; nulla di Zernio/Meta sui commenti è provato dal vivo: lo fa il ticket 07). Scheda: [0002](../decisions/0002-commenti-risposta-privata-testo.md).
+> `instagram_service`. **Le parole chiave delle campagne in DM e i commenti con risposta privata sono da v0.4.1**
+> (in produzione dal 2026-11-25; provati dal vivo nel collaudo del 2026-11-25, tranne i non follower e le risposte alle storie, rinviati). Scheda: [0002](../decisions/0002-commenti-risposta-privata-testo.md).
 > Spec della versione: [tickets/v0.4.1/README.md](../tickets/v0.4.1/README.md) (AC-09..13).
 
 ## Flusso di un `message.received`
@@ -30,7 +30,7 @@ emoji ignorati) e **esatto**: «carta» vale, «vorrei la carta» no.
 - **Negozio in attesa**: a un cliente nuovo la card porta a `/carta-di-prova` (nessuna riga `Card`); chi ha già una
   carta riceve il suo link. In pausa non cambia nulla.
 
-## Le parole chiave delle campagne in DM (da v0.4.1, non ancora in produzione)
+## Le parole chiave delle campagne in DM (da v0.4.1)
 
 - Il testo del DM (o della risposta a una storia) uguale, dopo la normalizzazione, alla parola di una campagna **non
   archiviata** del negozio fa rispondere con un **DM di testo**: promo + riga vuota + riga fissa «Per utilizzare questa
@@ -48,7 +48,7 @@ emoji ignorati) e **esatto**: «carta» vale, «vorrei la carta» no.
   `KEY_INVALID` e `SEND_FAILED`; conversazione di un'altra app → `STANDBY`; testo troppo lungo → `SEND_FAILED` senza invio.
 - Idempotenza verso Zernio: `Idempotency-Key` = `<event_id>:promo`.
 
-## I commenti `comment.received` (da v0.4.1, non ancora in produzione)
+## I commenti `comment.received` (da v0.4.1)
 
 - Stessa route, stessa firma e stessa dedup dei DM; il negozio sottoscrive `message.received` e `comment.received`
   alla registrazione del webhook (un negozio già collegato si aggiorna con «Scollega» e nuovo collegamento) (AC-14, AC-20).
