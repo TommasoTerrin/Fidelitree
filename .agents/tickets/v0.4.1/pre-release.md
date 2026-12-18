@@ -30,11 +30,11 @@ Eseguito il 2026-11-25 su Instagram vero (ticket 07), esiti in `zernio-notes.md`
 F-01 (AC-23, standby sui commenti, messaggio non follower, negozio in attesa con campagne), F-02 b-c, F-03, F-04 (AC-22, commento non stringa).
 
 ## Dopo il deploy
-- [ ] Deploy `ACTIVE`, `/health` con versione 0.4.1, log di avvio senza segreti
-- [ ] Smoke test passato
-- [ ] Tabella `campaign` su Neon `production` (9 tabelle)
-- [ ] Campagna di prova creata e applicata
-- [ ] Merchant già collegati: scollega e ricollega per sottoscrivere `comment.received`
-- [ ] Log DO senza testi dei clienti, id di commento o di post
+- [x] Deploy `ACTIVE` (2026-12-18, deploy «app spec updated» sul commit `2640ad4`), `/health` con versione 0.4.1, log di avvio senza segreti (7 righe, 0 occorrenze sospette)
+- [x] Smoke test passato (2026-12-18, tutti `[OK]`, merchant di prova creato e cancellato)
+- [x] Tabella `campaign` su Neon `production` (9 tabelle) — esito del founder, 2026-12-18
+- [x] Campagna di prova creata e applicata (`NATALE`, DM, carta, «Applica» dalla PWA) — esito del founder, 2026-12-18
+- [x] Merchant già collegati: nessuno prima del test (lo smoke test ha creato l'ID 1); il negozio di prova si è collegato dopo il deploy, quindi sottoscrive già `comment.received`
+- [x] Log DO senza testi dei clienti, id di commento o di post: ultime 1000 righe di esecuzione del deploy `ACTIVE` (solo righe di accesso di uvicorn): 0 occorrenze di chiavi, `scrypt$`, bearer, traceback, errori, token in chiaro, numeri lunghi tipo IGSID, testi promo o id di commento/post; `/webhooks/zernio/***` (4) e `/c/***` (10) mascherati; nessun 5xx. Le righe con «password» sono solo i percorsi `reset-password` e `me/password`. 4xx spiegati: controlli negativi dello smoke test, un 400 alla registrazione e uno alla chiave Zernio (validazioni), 3 password sbagliate nella prova (login ×2, cambio password), 404 di bot (`/`, `favicon.ico`, `robots.txt`, `xmlrpc.php`)
 - [ ] Tag `v0.4.1` pushato
 - [ ] `develop` riallineato a `main`
