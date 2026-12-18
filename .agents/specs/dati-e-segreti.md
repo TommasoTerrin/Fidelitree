@@ -1,9 +1,9 @@
 # Dati, segreti, privacy, log
 
 > Creato dalla v0.4.1 (ticket 01) con le sole regole che questa versione tocca; il resto dell'area è ancora in
-> AGENTS.md («Vincoli e trade-off accettati»). Le voci marcate «da v0.4.1» non sono ancora in produzione.
+> AGENTS.md («Vincoli e trade-off accettati»). Le voci marcate «da v0.4.1» sono in produzione dal 2026-11-25.
 
-## Migrazioni dello schema (da v0.4.1, non ancora in produzione)
+## Migrazioni dello schema (da v0.4.1)
 
 - Lo schema esistente non si altera mai con `create_all()`: ogni modifica passa da uno **script SQL scritto a mano**
   in `migrations/NNNN_nome.sql`, idempotente (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`), con un
@@ -16,7 +16,7 @@
   automatico): la prova vera è su Neon.
 - Primo script: `0001_campagne.sql` (tabella `campaign`).
 
-## Dati dei clienti nelle campagne (da v0.4.1, non ancora in produzione)
+## Dati dei clienti nelle campagne (da v0.4.1)
 
 Le campagne non salvano né testo dei messaggi, né IGSID, né username, né id dei commenti; i log riportano solo id del
 negozio, id dell'evento, esito e (se c'è) id della campagna e canale.

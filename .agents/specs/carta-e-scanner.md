@@ -1,11 +1,11 @@
 # Pagina carta, QR, scanner del merchant
 
-> Questo file descrive per ora **solo la parte campagne dello scanner**, che è **da v0.4.1, non ancora in produzione**
+> Questo file descrive per ora **solo la parte campagne dello scanner**, che è **da v0.4.1** (in produzione dal 2026-11-25)
 > (ticket 05). Il resto dell'area (pagina `/c/<token>`, QR, scan, PWA, aggiunta e rimozione di punti e cashback)
 > resta da scrivere a partire da AGENTS.md e dal codice. Scheda: [0004](../decisions/0004-applica-nello-scanner.md). Spec della versione:
 > [tickets/v0.4.1/README.md](../tickets/v0.4.1/README.md) (AC-21..26).
 
-## Campagne nella gestione della carta (da v0.4.1, non ancora in produzione)
+## Campagne nella gestione della carta (da v0.4.1)
 
 Pagina `GET /merchant/card/{card_id}/manage` (sessione merchant; carta inesistente o di un altro negozio → 404).
 

@@ -1,6 +1,6 @@
 # Dashboard admin del founder
 
-> Le parti sulle **campagne** e sulla **pausa che archivia** sono **da v0.4.1, non ancora in produzione**.
+> Le parti sulle **campagne** e sulla **pausa che archivia** sono **da v0.4.1** (in produzione dal 2026-11-25).
 > Le regole di accesso, la lista dei negozi e le azioni di stato sono quelle in produzione dalla v0.3.0.
 > Contract: [tickets/v0.4.1/contracts.md](../tickets/v0.4.1/contracts.md) §5, §8, §9. Schede:
 > [0001](../decisions/0001-campagne-pilota-coupon-dm.md), [0003](../decisions/0003-pausa-archivia-campagne.md).
@@ -29,7 +29,7 @@ password e (da v0.4.1) gestisce le **campagne** di ciascun negozio. Un solo acce
 Transizioni: `approve` imposta `is_approved` e toglie la pausa; `pause` e `resume` valgono solo per un negozio approvato
 (409 su uno in attesa); ripetere un'azione è un no-op con 200.
 
-## Campagne di un negozio (da v0.4.1, non ancora in produzione)
+## Campagne di un negozio (da v0.4.1)
 
 | Endpoint | Cosa fa |
 |---|---|
@@ -49,7 +49,7 @@ Transizioni: `approve` imposta `is_approved` e toglie la pausa; `pause` e `resum
   «Ripristina», «Elimina» (quest'ultimo dopo `confirm()`). «ferma: negozio non attivo» è lo stato di una campagna non
   archiviata di un negozio in attesa o in pausa.
 
-## La pausa archivia le campagne (da v0.4.1, non ancora in produzione)
+## La pausa archivia le campagne (da v0.4.1)
 
 Quando un negozio **passa** a «in pausa» (azione «Metti in pausa» o `PUT /api/merchant/{id}` con `is_paused`), tutte le
 sue campagne non archiviate si archiviano **nello stesso commit** del cambio di stato; se il salvataggio fallisce

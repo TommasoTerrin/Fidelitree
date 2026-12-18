@@ -28,11 +28,17 @@ Pool mensile per negozio pagato dal founder (chiave Ecologi unica), auth merchan
 pronta per Supabase, cashback e conversione tree points, logo e icone PWA. Il flusso cliente con OTP e wallet è sostituito
 da v0.3.0. Storico: [`tickets/v0.2.0/STORICO.md`](../tickets/v0.2.0/STORICO.md).
 
-### v0.3.0 — Carta fedeltà via DM Instagram (codice e documentazione completi su `feature/instagram-cards`, in attesa di collaudo e merge)
+### v0.3.0 — Carta fedeltà via DM Instagram ✅ rilasciata (2026-10-30)
 La carta nasce da un DM Instagram al negozio (parola chiave o voce di menu), ricevuto via **Zernio** e risposto con una
 card che apre la pagina carta con un link segreto. Sostituisce OTP cliente, wallet, QR `/join` e la PWA cliente;
 alberi, pool, cashback e auth merchant restano. Prima release in produzione dopo v0.1.0.
 Decisioni: AGENTS.md; ticket e stato: [`tickets/v0.3.0/`](../tickets/v0.3.0/README.md) e [`current.md`](current.md).
+
+### v0.4.1 — Campagne pilota: promo via DM e commenti Instagram ✅ rilasciata (2026-11-25, tag 2026-12-18)
+Il founder crea da `/admin` le campagne di un negozio (parola chiave, testo, importo, limite); il cliente le riceve
+scrivendo la parola in DM o commentando un post (risposta privata); il merchant le applica dallo scanner («Applica»,
+con cashback). La pausa del negozio archivia le campagne. Prima modifica di schema in produzione, con script SQL a mano.
+Spec e storico: [`tickets/v0.4.1/`](../tickets/v0.4.1/README.md), [`STORICO.md`](../tickets/v0.4.1/STORICO.md).
 
 ### Dopo v0.3.0: verso la v0.4 di consolidamento
 Dopo il rilascio e il pilota, in quest'ordine indicativo: contatore alberi pubblico, endpoint/cron per
@@ -93,6 +99,18 @@ nell'informativa.
 ### Rotazione della chiave di cifratura
 Script che ricifra chiavi Zernio e secret con una nuova `ENCRYPTION_KEY` (il formato salvato porta già l'id della chiave).
 L'`IGSID_HMAC_KEY` invece non è ruotabile senza scollegare le carte.
+
+### Rinviato dalla review di v0.4.1 (rischi accettati, 2026-11-25)
+- **Mai provati dal vivo**: campagne a un profilo che **non segue** il negozio (il messaggio «devi prima seguire la
+  pagina» non è nostro: Instagram o Zernio, da chiarire), **risposta a una storia** con la parola chiave, negozio **in
+  attesa** con campagne.
+- **«Applica» senza limite per carta** (scelta per l'MVP): da rivedere dopo il lancio con un `/fix` (spec e contract).
+- **Atomicità di «Applica»** e pulsante dopo un errore di rete (F-02 b-c); **test mancanti** su AC-10, AC-11, AC-15,
+  AC-17 (F-03); AC-22 (modale) senza test automatico; AC-23 (richieste simultanee) senza test di concorrenza (F-01).
+- **Bug**: commento con testo non stringa (F-04).
+- Vincolo di unicità in DB per la parola chiave (AC-04), `require_same_origin` su «Applica», test del webhook dei
+  commenti, refactoring di `instagram_service.py` (cresciuto con le campagne), `create_all` in produzione: valutare
+  Alembic o SQL a mano come processo fisso (scheda 0005).
 
 ## Backlog (in ordine di priorità indicativa)
 
@@ -171,6 +189,11 @@ ruff (lint) + mypy (type check) in pre-commit locale (vedi CI/CD sopra per il li
 
 ## Changelog
 
+- **2026-12-18** — **v0.4.1 chiusa**: tag `v0.4.1` su `2640ad4`, `develop` riallineato a `main`. `ADMIN_SECRET_KEY` di
+  produzione sostituita (la vecchia non si ritrovava), smoke test e verifiche in produzione ok, log di DO senza segreti.
+- **2026-11-25** — **v0.4.1 in produzione** (PR #9): campagne pilota con promo via DM e commenti Instagram (risposta
+  privata), «Applica» nello scanner, pausa che archivia le campagne; 1140 test; script SQL `0001_campagne.sql` applicato
+  a mano su Neon `production` dopo il branch di backup. Rischi accettati in F-01..F-04.
 - **2026-10-30** — **v0.3.0 in produzione** su `https://fidelitree.app` (tag `v0.3.0` su `a83cd64`): collaudo su Neon
   `development`, env var cifrate su DO, Neon `production` azzerato con backup, dipendenze fissate dopo il primo deploy fallito
   (SQLAlchemy 2.1), procedura di collaudo per feature (`collaudo.md`) e rollback di codice e schema in `deploy.md`.

@@ -10,48 +10,24 @@
 > Blocco letto per primo da ogni sessione (vedi `CLAUDE.md`). Lo aggiornano le skill a ogni cambio di fase e a ogni
 > commit di ticket. Fasi: `nessuna` · `grilling` · `spec` · `contract` · `implementazione` · `collaudo`.
 
-- **Versione**: **v0.4.1 — Campagne pilota: promo via DM e commenti Instagram**
-  ([README](../tickets/v0.4.1/README.md))
-- **Branch**: `develop` (merge della PR #8 fatto)
-- **Fase**: `collaudo` (gate 1 e gate 2 approvati il 2026-11-12; gate 3 approvato il 2026-11-25, rischi in F-04)
-- **Ticket**: 07 e 08 fatti (attendono l'ok). 09 e 10 superati: rischi accettati (F-02, F-03)
-- **Prossimo comando**: `/release` in corso (passo 3: backup e script SQL su `production`, ok a ogni passo)
-- **Produzione, 2026-12-18**: `/health` espone **0.4.1** (il codice di `develop` è su `main`). `ADMIN_SECRET_KEY` di
-  produzione **sostituita** dal founder (era dimenticata; la nuova sta nel suo password manager, cifrata `SECRET` su DO,
-  mai nel repo né nel `.env`, che resta su Neon `development`). Smoke test su `https://fidelitree.app` **tutto ok**
-  (crea e cancella un merchant di prova, nessun dato residuo). Manca il tag `v0.4.1` e la chiusura di `/release`.
+- **Versione**: nessuna aperta. **v0.4.1 rilasciata** (in produzione dal 2026-11-25, tag `v0.4.1` il 2026-12-18 su
+  `2640ad4`). Storico: [STORICO.md](../tickets/v0.4.1/STORICO.md)
+- **Branch**: `develop` (allineato a `main`); chiusura dei documenti su `docs/chiusura-v0.4.1`, PR verso `develop`
+- **Fase**: `nessuna`
+- **Ticket**: nessuno
+- **Prossimo comando**: `/new-feature <descrizione>` per la prossima feature, `/fix <descrizione>` per un bug o un cambio
+  sulla v0.4.1. Prima di dare il link ai pilota: l'elenco «Cosa manca per il lancio» in fondo e il «Rinviato dalla
+  review di v0.4.1» della [roadmap](roadmap.md).
 
 ## Dove siamo
 
-**Gate 3 chiuso il 2026-11-25**: review approvata, rischi accettati in F-04 (AC-22, bug commento), test verdi (1140). Prossimo: push, PR, merge su `develop`, poi `/release`.
+**v0.4.1 è in produzione** su `https://fidelitree.app` (1140 test). Il 2026-12-18 smoke test e verifiche in produzione
+ok (negozio di prova con `NATALE` in DM e da commento, «Applica» dalla PWA, log di DigitalOcean senza segreti). La
+`ADMIN_SECRET_KEY` di produzione è stata sostituita dalla console DO (cifrata `SECRET`): il valore sta solo nel password
+manager del founder, non nel repo né nel `.env` (che resta su Neon `development`).
 
-**v0.4.1 aperta (2026-11-12)**: spec approvata al gate 1 (30 criteri AC-01..30, schede 0001-0005 in
-`.agents/decisions/`), in [tickets/v0.4.1/README.md](../tickets/v0.4.1/README.md). Fase B di `/spec` fatta il
-2026-11-12: `domain-model.md`, `contracts.md`, ticket 01-06 e `HANDOFF.md` nella stessa cartella. **Gate 2 approvato
-il 2026-11-12** (scostamento 3 ammesso, 04 bloccante con piano B, strumenti di collaudo sì): modello e contract congelati.
-
-### Ticket v0.4.1
-
-| # | Ticket | Priorità | Chi | Dipende da | Stato |
-|---|---|---|---|---|---|
-| 01 | [Versione, modello `Campaign`, script SQL, core delle campagne](../tickets/v0.4.1/01-modello-core-sql.md) | bloccante | agente | — | ✅ 2026-11-12 (1066 test) |
-| 02 | [Dashboard admin: campagne e pausa che archivia](../tickets/v0.4.1/02-admin-campagne-pausa.md) | bloccante | agente | 01 | ✅ 2026-11-13 (1074 test; attende l'ok) |
-| 03 | [Webhook: parola chiave in DM e risposte alle storie](../tickets/v0.4.1/03-webhook-dm-campagne.md) | bloccante | agente | 01 | ✅ 2026-11-13 (1098 test; attende l'ok) |
-| 04 | [Commenti: risposta privata](../tickets/v0.4.1/04-commenti-risposta-privata.md) | bloccante (piano B) | agente | 03 | ✅ 2026-11-13 (1123 test; attende l'ok) |
-| 05 | [Scanner: «Applica»](../tickets/v0.4.1/05-scanner-applica.md) | bloccante | agente | 01 | ✅ 2026-11-13 (1137 test; attende l'ok) |
-| 06 | [Documentazione e strumenti per il collaudo](../tickets/v0.4.1/06-documentazione-collaudo.md) | bloccante | agente | 01-05 | ✅ 2026-11-13 (1139 test; attende l'ok) |
-| 07 | [Script SQL su Neon e collaudo su Instagram vero](../tickets/v0.4.1/07-collaudo-instagram.md) | bloccante | founder | 06 | ✅ con riserve 2026-11-25 (passi 14, 20, 22 rinviati; 10, 23, 25 saltati; esiti in `zernio-notes.md`) |
-| 08 | [Log della risposta privata senza id](../tickets/v0.4.1/08-log-risposta-privata.md) | consigliata (F-02 a) | agente | — | ✅ 2026-11-25 (1140 test; attende l'ok) |
-| 09 | [«Applica»: atomicità e pulsante dopo errore di rete](../tickets/v0.4.1/09-applica-atomicita-e-errore-rete.md) | consigliata (F-02 b, c) | agente | — | ⛔ superato (rischio accettato, 2026-11-25) |
-| 10 | [Test mancanti su AC-10, AC-11, AC-15, AC-17](../tickets/v0.4.1/10-test-mancanti-criteri.md) | consigliata (F-03) | agente | — | ⛔ superato (rischio accettato, 2026-11-25) |
-
-Ordine proposto: 01 → 02 → 03 → 04 → 05 → 06 → 07 (02 prima di 03 e 05 per poter creare campagne a mano nei collaudi).
-Il 2026-11-13 il founder ha diviso il vecchio 06 «misto» in 06 (agente) e 07 (founder), senza cambiarne il contenuto.
-
-**Campagne pilota (2026-11-12)**: la prima v0.4.0 delle campagne (adesioni, pagina `/p/`, secondo QR) è **archiviata**
-sul branch `feature/campagne` (non mergiare; ticket 01-03 fatti, 04 parziale). Il founder l'ha ridotta per i pilota
-(il brief iniziale è confluito nel README di v0.4.1 ed è stato eliminato). Si riparte da `develop` sul branch
-`feature/campagne-pilota`, che contiene il processo a skill (`.claude/skills`, agenti `ft-*`).
+**Campagne pilota (archivio)**: la prima v0.4.0 delle campagne (adesioni, pagina `/p/`, secondo QR) è archiviata sul
+branch `feature/campagne` (non mergiare).
 
 **v0.3.0 è in produzione dal 2026-10-30** su `https://fidelitree.app` (tag `v0.3.0` su `a83cd64`, Neon `production`,
 app DO `fidelitree`): vedi «Sessione 2026-10-30» in fondo per cosa manca prima dei pilota. Lo storico sotto descrive come ci si è arrivati.
